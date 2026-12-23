@@ -1,0 +1,24 @@
+:root { font-family: Arial, sans-serif; color: #18302a; background: #f4f8f6; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(1050px, 94%); margin: 36px auto; }
+header { margin-bottom: 24px; }
+header p, small { color: #53776b; }
+h1 { margin: 8px 0; }
+section, .filters { margin: 18px 0; }
+article, .filters label { background: white; border: 1px solid #d9e7e1; border-radius: 10px; padding: 14px; }
+.summary article, .medicine { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin: 8px 0; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.add-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-items: end; gap: 10px; padding: 14px; background: #eaf3ef; border-radius: 10px; }
+.add-form h2 { grid-column: 1 / -1; margin: 0; }
+.add-form label { display: grid; gap: 6px; }
+.filters label { display: grid; gap: 6px; }
+input, select { width: 100%; padding: 9px; border: 1px solid #b8cec5; border-radius: 6px; }
+button { margin: 3px; padding: 9px 12px; border: 0; border-radius: 6px; color: white; background: #14745b; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+.delete { background: #a33b45; }
+.medicine h3, .medicine p { margin: 5px 0; }
+.stock { text-align: right; }
+nav { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 18px; }
+.error { color: #a33b45; }
+@media (max-width: 620px) { .medicine, .summary article { align-items: flex-start; flex-direction: column; } .stock { text-align: left; } }

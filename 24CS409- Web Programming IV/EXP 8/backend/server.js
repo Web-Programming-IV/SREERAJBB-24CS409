@@ -1,0 +1,12 @@
+require("dotenv").config();
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
+const app = express();
+app.use(cors()); app.use(express.json());
+const schema = new mongoose.Schema({name:{type:String,required:true,trim:true},category:{type:String,default:"General"},dosage:{type:String,required:true},price:{type:Number,default:0},stock:{type:Number,default:0}}, {timestamps:true});
+const Medicine = mongoose.model("Exp8Medicine", schema);
+app.get("/api/medicines", async (_req,res,next)=>{try{res.json(await Medicine.find().sort({name:1}));}catch(e){next(e);}});
+app.post("/api/medicines", async (req,res,next)=>{try{res.status(201).json(await Medicine.create(req.body));}catch(e){next(e);}});
+app.use((e,_req,res,_next)=>res.status(400).json({message:e.message}));
+mongoose.connect(process.env.MONGODB_URI||"mongodb://127.0.0.1:27017/medicare_exp8").then(()=>app.listen(process.env.PORT||5000,()=>console.log("EXP 8 API ready"))).catch(e=>{console.error(e.message);process.exit(1);});

@@ -1,0 +1,15 @@
+:root { font-family: Arial, sans-serif; color: #18302a; background: #f4f8f6; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(900px, 92%); margin: 40px auto; }
+header { margin-bottom: 24px; }
+header p { color: #50766a; }
+h1 { margin: 8px 0; }
+form, article { background: white; border: 1px solid #d9e7e1; border-radius: 12px; padding: 18px; }
+form { display: grid; gap: 12px; }
+label { display: grid; gap: 6px; }
+input { padding: 10px; border: 1px solid #b8cec5; border-radius: 7px; }
+button { border: 0; border-radius: 7px; padding: 10px 14px; background: #14745b; color: white; cursor: pointer; }
+button:disabled { opacity: .6; }
+article { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; gap: 14px; }
+article p { margin: 6px 0; color: #527168; }
